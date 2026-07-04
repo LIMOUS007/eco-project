@@ -1,63 +1,40 @@
 # Eco Project — Automated Data & Time-Series Pipeline
 
-This project implements an automated data science workflow that performs both **tabular regression analysis** and **time-series modeling** on multiple datasets in a single pipeline.
+An automated data science workflow that performs both **tabular regression analysis** and **time-series modeling** on multiple datasets in a single pipeline.
+
+**Input:** `Book1.csv`, `Book2.csv`
+**Goal:** Clean data, run supervised regression, and forecast temporal patterns automatically
+**Type:** General-purpose analytics engine (regression + time series)
 
 ---
 
-## What the project does
+## Approach
 
-For each dataset (`Book1.csv`, `Book2.csv`), the system automatically:
+For each dataset, the pipeline runs two stages automatically:
 
----
-
-### 1) Tabular Machine Learning (Regression)
-- Detects a suitable numeric target column automatically  
-- Handles missing values for numeric and categorical features  
-- Applies one-hot encoding to categorical variables  
+### 1. Tabular Machine Learning (Regression)
+- Detects a suitable numeric target column automatically
+- Handles missing values for numeric and categorical features
+- Applies one-hot encoding to categorical variables
 - Trains and compares:
-  - Linear Regression  
-  - Random Forest Regressor  
-- Reports performance using:
-  - RMSE  
-  - MAE  
-  - R²  
-- Plots predicted vs actual results
+  - Linear Regression
+  - Random Forest Regressor
+- Reports performance using RMSE, MAE, and R²
+- Plots predicted vs. actual results
 
----
-
-### 2) Time-Series Analysis
+### 2. Time-Series Analysis
 If a date/time column is detected, the pipeline:
-- Converts it to a proper datetime index  
-- Performs **seasonal decomposition**  
-- Runs the **ADF test** to check stationarity  
-- Fits an **ARIMA(1,1,1)** model  
-- Generates short-term forecasts with confidence intervals  
-
-
-Expected input files:
-Book1.csv
-Book2.csv
+- Converts it to a proper datetime index
+- Performs **seasonal decomposition**
+- Runs the **ADF test** for stationarity
+- Fits an **ARIMA(1,1,1)** model
+- Generates short-term forecasts with confidence intervals
 
 ---
 
-## Tools used
-- pandas  
-- numpy  
-- scikit-learn  
-- statsmodels  
-- matplotlib  
-- seaborn  
+## Purpose
 
----
-
-## Purpose of the project
-This project demonstrates how a single automated pipeline can:
-- Clean real-world data  
-- Perform supervised learning  
-- Analyze temporal patterns  
-- Produce quantitative forecasts  
-
-It is designed as a general-purpose analytics engine rather than a dataset-specific model.
+Demonstrates how a single automated pipeline can clean real-world data, perform supervised learning, analyze temporal patterns, and produce quantitative forecasts — designed as a general-purpose analytics engine rather than a dataset-specific model.
 
 ---
 
@@ -65,4 +42,7 @@ It is designed as a general-purpose analytics engine rather than a dataset-speci
 
 ```bash
 pip install -r requirements.txt
-python main.py
+python "eco project.py"
+```
+
+**Inputs expected:** `Book1.csv`, `Book2.csv` in the project folder.
